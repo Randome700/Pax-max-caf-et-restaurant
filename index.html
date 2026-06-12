@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pax Max Café et Restaurant — Sousse, Tunisia</title>
+  <meta name="description" content="Pax Max Café et Restaurant — Coffee, Brunch & Dining in Sousse, Tunisia. Mon–Sun 8AM–11PM." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+
+<style>
+    /* ══════════════════════════════════════════
+   PAX MAX CAFÉ — STYLESHEET
+   Palette: espresso / cream / gold / charcoal
+══════════════════════════════════════════ */
+
+:root {
+  --espresso:   #1A0A00;
+  --brown:      #6B3A2A;
+  --gold:       #C8A97A;
+  --gold-dark:  #A8875A;
+  --cream:      #F5EFE0;
+  --cream-deep: #EDE4CE;
+  --charcoal:   #2D2D2D;
+  --text-muted: #7A6B5A;
+  --white:      #FFFFFF;
+
+  --font-head: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --nav-h:  72px;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(26,10,0,0.10);
+  --shadow-lg: 0 12px 48px rgba(26,10,0,0.15);
+
+  --transition: 0.3s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── RESET ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font-body); color: var(--charcoal); background: var(--white); overflow-x: hidden; }
+img { display: block; max-width: 100%; object-fit: cover; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ── UTILITIES ─────────────────────────── */
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+.section-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--espresso);
+  margin-bottom: 16px;
+}
+.section-title em { font-style: italic; color: var(--brown); }
+.section-desc { color: var(--text-muted); font-size: 1.05rem; max-width: 540px; line-height: 1.7; }
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-header .section-desc { margin: 0 auto; }
+
+/* ── BUTTONS ───────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: var(--transition);
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--espresso);
+}
+.btn-gold:hover {
+  background: var(--gold-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200,169,122,0.45);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--cream);
+  border: 1.5px solid rgba(245,239,224,0.55);
+}
+.btn-outline:hover {
+  background: rgba(245,239,224,0.1);
+  border-color: var(--cream);
+  transform: translateY(-2px);
+}
+
+/* ══════════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════════ */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 999;
+  height: var(--nav-h);
+  transition: background var(--transition), box-shadow var(--transition);
+}
+.navbar.scrolled {
+  background: rgba(26,10,0,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(200,169,122,0.15);
+}
+.nav-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo { display: flex; flex-direction: column; line-height: 1.1; }
+.logo-main {
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+}
+.logo-sub {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nav-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(245,239,224,0.8);
+  letter-spacing: 0.03em;
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute; left: 0; bottom: -4px;
+  width: 0; height: 1.5px;
+  background: var(--gold);
+  transition: width var(--transition);
+}
+.nav-link:hover { color: var(--cream); }
+.nav-link:hover::after { width: 100%; }
+.nav-cta {
+  display: inline-block;
+  padding: 9px 22px;
+  border-radius: 50px;
+  background: var(--gold);
+  color: var(--espresso);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: var(--transition);
+}
+.nav-cta:hover { background: var(--gold-dark); transform: translateY(-1px); }
+.hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--cream); border-radius: 2px; transition: var(--transition); }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    url('https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=1600&q=80')
+    center center / cover no-repeat fixed;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(26,10,0,0.55) 0%,
+    rgba(26,10,0,0.70) 60%,
+    rgba(26,10,0,0.80) 100%
+  );
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 24px;
+  max-width: 760px;
+}
+.hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-family: var(--font-head);
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.08;
+  margin-bottom: 20px;
+}
+.hero-title em { font-style: italic; color: var(--gold); font-weight: 400; }
+.hero-subtitle {
+  font-size: 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245,239,224,0.7);
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+.hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 36px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.scroll-dot {
+  width: 28px; height: 44px;
+  border-radius: 14px;
+  border: 2px solid rgba(245,239,224,0.45);
+  position: relative;
+}
+.scroll-dot::after {
+  content: '';
+  position: absolute;
+  top: 7px; left: 50%;
+  transform: translateX(-50%);
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: scrollDot 2s ease-in-out infinite;
+}
+@keyframes scrollDot {
+  0%   { top: 7px; opacity: 1; }
+  70%  { top: 24px; opacity: 0.4; }
+  100% { top: 7px; opacity: 1; }
+}
+
+/* ══════════════════════════════════════════
+   ABOUT
+══════════════════════════════════════════ */
+.about { background: var(--cream); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+.about-body {
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+.about-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(107,58,42,0.15);
+}
+.stat { text-align: center; }
+.stat-num {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--espresso);
+  margin-bottom: 4px;
+}
+.stat-label { font-size: 0.72rem; letter-spacing: 0.06em; color: var(--text-muted); text-transform: uppercase; }
+.stat-divider { width: 1px; height: 40px; background: rgba(107,58,42,0.2); }
+
+.img-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 12px;
+}
+.img-card { border-radius: var(--radius); overflow: hidden; }
+.img-card img { width: 100%; height: 100%; transition: transform 0.5s ease; }
+.img-card:hover img { transform: scale(1.04); }
+.img-tall { grid-row: 1 / 3; }
+.img-tall img { height: 100%; min-height: 340px; }
+.img-small img { height: 160px; }
+
+/* ══════════════════════════════════════════
+   MENU
+══════════════════════════════════════════ */
+.menu-section { background: var(--white); }
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.tab-btn {
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background: var(--cream);
+  border: 1.5px solid transparent;
+  transition: var(--transition);
+}
+.tab-btn:hover { color: var(--brown); border-color: var(--gold); }
+.tab-btn.active {
+  background: var(--espresso);
+  color: var(--cream);
+  border-color: var(--espresso);
+}
+
+.menu-panels { position: relative; }
+.menu-panel {
+  display: none;
+  animation: panelFade 0.35s ease;
+}
+.menu-panel.active { display: block; }
+@keyframes panelFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.menu-card {
+  background: var(--cream);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+  box-shadow: 0 2px 12px rgba(26,10,0,0.06);
+}
+.menu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.menu-img-wrap { overflow: hidden; height: 200px; }
+.menu-img-wrap img { width: 100%; height: 100%; transition: transform 0.5s ease; }
+.menu-card:hover .menu-img-wrap img { transform: scale(1.07); }
+.menu-info { padding: 18px 20px 20px; }
+.menu-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.menu-name-row h3 {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--espresso);
+}
+.price {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+  white-space: nowrap;
+}
+.menu-info p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
+
+/* ══════════════════════════════════════════
+   EXPERIENCE
+══════════════════════════════════════════ */
+.experience { background: var(--espresso); }
+.experience .section-eyebrow { color: var(--gold); }
+.experience .section-title { color: var(--cream); }
+.experience .section-title em { color: var(--gold); }
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.exp-card {
+  padding: 36px 28px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(200,169,122,0.18);
+  transition: var(--transition);
+  background: rgba(255,255,255,0.03);
+}
+.exp-card:hover {
+  background: rgba(200,169,122,0.08);
+  border-color: rgba(200,169,122,0.4);
+  transform: translateY(-4px);
+}
+.exp-icon {
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.exp-icon svg { width: 28px; height: 28px; }
+.exp-card h3 {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+.exp-card p { font-size: 0.87rem; color: rgba(245,239,224,0.6); line-height: 1.65; }
+
+/* ══════════════════════════════════════════
+   LOCATION
+══════════════════════════════════════════ */
+.location { background: var(--cream); }
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 64px;
+  align-items: start;
+}
+.loc-block {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(107,58,42,0.12);
+}
+.loc-block:first-child { padding-top: 0; }
+.loc-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(200,169,122,0.18);
+  border-radius: 10px;
+  color: var(--gold-dark);
+  flex-shrink: 0;
+}
+.loc-icon svg { width: 20px; height: 20px; }
+.loc-block h4 {
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--espresso);
+  margin-bottom: 4px;
+}
+.loc-block p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+.map-btn { margin-top: 28px; }
+.map-wrap {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.map-wrap iframe { display: block; }
+
+/* ══════════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════════ */
+.testimonials { background: var(--white); }
+.reviews-track-wrap { position: relative; overflow: hidden; }
+.reviews-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+}
+.review-card {
+  min-width: calc(33.333% - 16px);
+  flex-shrink: 0;
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  box-shadow: 0 2px 16px rgba(26,10,0,0.06);
+}
+.stars { font-size: 1.1rem; color: var(--gold); margin-bottom: 16px; letter-spacing: 3px; }
+.review-card > p {
+  font-size: 1rem;
+  color: var(--charcoal);
+  line-height: 1.75;
+  font-style: italic;
+  margin-bottom: 24px;
+}
+.reviewer { display: flex; align-items: center; gap: 12px; }
+.reviewer-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--brown);
+  color: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.reviewer strong { display: block; font-weight: 600; font-size: 0.9rem; color: var(--espresso); }
+.reviewer span { font-size: 0.78rem; color: var(--text-muted); }
+.review-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 40px;
+}
+.rev-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(107,58,42,0.25);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--brown);
+  transition: var(--transition);
+}
+.rev-btn svg { width: 18px; height: 18px; }
+.rev-btn:hover { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+.rev-dots { display: flex; gap: 8px; }
+.rev-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(107,58,42,0.25);
+  transition: var(--transition);
+  cursor: pointer;
+}
+.rev-dot.active { background: var(--brown); transform: scale(1.25); }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.footer { background: var(--espresso); padding: 72px 0 0; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 56px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(200,169,122,0.15);
+}
+.footer-brand p { color: rgba(245,239,224,0.55); font-size: 0.9rem; line-height: 1.7; margin-top: 16px; max-width: 300px; }
+.footer-logo { margin-bottom: 4px; }
+.social-links { display: flex; gap: 14px; margin-top: 24px; }
+.social-link {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,169,122,0.3);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  transition: var(--transition);
+}
+.social-link svg { width: 18px; height: 18px; }
+.social-link:hover { background: var(--gold); color: var(--espresso); border-color: var(--gold); }
+.footer-col h5 {
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 20px;
+  letter-spacing: 0.04em;
+}
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul a { color: rgba(245,239,224,0.55); font-size: 0.88rem; transition: color var(--transition); }
+.footer-col ul a:hover { color: var(--gold); }
+.footer-col p { color: rgba(245,239,224,0.55); font-size: 0.88rem; line-height: 1.8; }
+.footer-bottom { padding: 24px 0; text-align: center; }
+.footer-bottom p { color: rgba(245,239,224,0.3); font-size: 0.8rem; letter-spacing: 0.04em; }
+
+/* ══════════════════════════════════════════
+   MOBILE STICKY BAR
+══════════════════════════════════════════ */
+.mobile-bar {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--espresso);
+  border-top: 1px solid rgba(200,169,122,0.2);
+  z-index: 998;
+  padding: 8px 0 env(safe-area-inset-bottom, 8px);
+}
+.mob-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(245,239,224,0.65);
+  padding: 6px 0;
+  transition: color var(--transition);
+}
+.mob-btn svg { width: 20px; height: 20px; }
+.mob-btn:hover { color: var(--gold); }
+.mob-btn-primary { color: var(--gold); }
+
+/* ══════════════════════════════════════════
+   SCROLL ANIMATIONS
+══════════════════════════════════════════ */
+.reveal-up, .reveal-left, .reveal-right {
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-up { transform: translateY(36px); }
+.reveal-left { transform: translateX(-36px); }
+.reveal-right { transform: translateX(36px); }
+.revealed {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+.delay-1 { transition-delay: 0.12s; }
+.delay-2 { transition-delay: 0.24s; }
+.delay-3 { transition-delay: 0.36s; }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — TABLET
+══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-images { order: -1; }
+  .exp-grid { grid-template-columns: repeat(2, 1fr); }
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  .location-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .review-card { min-width: calc(50% - 12px); }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — MOBILE
+══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .section { padding: 72px 0; }
+  .nav-links { display: none; flex-direction: column; align-items: flex-start; gap: 0; position: fixed; top: var(--nav-h); left: 0; right: 0; background: rgba(26,10,0,0.97); backdrop-filter: blur(12px); padding: 20px 24px 32px; }
+  .nav-links.open { display: flex; }
+  .nav-link, .nav-cta {
+    padding: 14px 0;
+    font-size: 1rem;
+    width: 100%;
+    border-bottom: 1px solid rgba(200,169,122,0.1);
+  }
+  .nav-cta { margin-top: 12px; text-align: center; border: none; background: var(--gold); color: var(--espresso); border-radius: 50px; padding: 14px 22px; }
+  .hamburger { display: flex; }
+  .hero { background-attachment: scroll; }
+  .hero-title { font-size: clamp(2.4rem, 12vw, 3.5rem); }
+  .img-grid { grid-template-columns: 1fr; }
+  .img-tall { grid-row: auto; }
+  .img-tall img { min-height: 220px; }
+  .img-small img { height: 180px; }
+  .about-stats { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .stat-divider { width: 40px; height: 1px; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .exp-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+  .review-card { min-width: calc(100% - 0px); }
+  .mobile-bar { display: flex; }
+  body { padding-bottom: 70px; }
+  .map-wrap iframe { height: 300px; }
+}
+
+@media (max-width: 480px) {
+  .hero-actions { flex-direction: column; align-items: center; }
+  .btn { width: 240px; justify-content: center; }
+  .menu-tabs { gap: 6px; }
+  .tab-btn { padding: 9px 16px; font-size: 0.8rem; }
+}
+
+/* ── REDUCED MOTION ────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .scroll-dot::after { animation: none; }
+  .reveal-up, .reveal-left, .reveal-right { opacity: 1; transform: none; }
+}
+
+</style>
+
+<body>
+    
+
+  <!-- ══════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-main">Pax Max</span>
+        <span class="logo-sub">Café &amp; Restaurant</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#location" class="nav-link">Location</a></li>
+        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+        <li><a href="#location" class="nav-cta">Reserve a Table</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal-up">Sousse, Tunisia</p>
+      <h1 class="hero-title reveal-up delay-1">Pax Max<br /><em>Café et Restaurant</em></h1>
+      <p class="hero-subtitle reveal-up delay-2">Coffee &nbsp;·&nbsp; Brunch &nbsp;·&nbsp; Dining Experience</p>
+      <div class="hero-actions reveal-up delay-3">
+        <a href="#menu" class="btn btn-gold">View Menu</a>
+        <a href="#location" class="btn btn-outline">Find Us</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ABOUT
+  ══════════════════════════════════════════ -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal-left">
+          <p class="section-eyebrow">Our Story</p>
+          <h2 class="section-title">A space made for<br /><em>slow mornings &amp; good meals</em></h2>
+          <p class="about-body">Pax Max Café et Restaurant is a modern dining space where coffee culture meets delicious food. Nestled in Sousse, we've crafted a warm, unhurried environment designed for friends, families, and those who believe a great meal is never a waste of time.</p>
+          <p class="about-body">From the first espresso of the morning to a leisurely dinner under warm lights — every moment here is intentional.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <span class="stat-num">7 AM</span>
+              <span class="stat-label">First coffee poured</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-num">11 PM</span>
+              <span class="stat-label">Last table served</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-num">7 days</span>
+              <span class="stat-label">Always open</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-images reveal-right">
+          <div class="img-grid">
+            <div class="img-card img-tall">
+              <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80" alt="Pax Max café interior" loading="lazy" />
+            </div>
+            <div class="img-card img-small">
+              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt="Fresh espresso" loading="lazy" />
+            </div>
+            <div class="img-card img-small">
+              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt="Plated dish" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       MENU
+  ══════════════════════════════════════════ -->
+  <section class="menu-section section" id="menu">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">What we serve</p>
+        <h2 class="section-title">Our Menu</h2>
+        <p class="section-desc">Crafted fresh daily — from morning coffee rituals to evening plates.</p>
+      </div>
+
+      <div class="menu-tabs reveal-up delay-1">
+        <button class="tab-btn active" data-tab="coffee">Coffee</button>
+        <button class="tab-btn" data-tab="breakfast">Breakfast</button>
+        <button class="tab-btn" data-tab="mains">Main Dishes</button>
+        <button class="tab-btn" data-tab="desserts">Desserts</button>
+        <button class="tab-btn" data-tab="drinks">Drinks</button>
+      </div>
+
+      <div class="menu-panels">
+
+        <!-- COFFEE -->
+        <div class="menu-panel active" id="tab-coffee">
+          <div class="menu-grid">
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=500&q=80" alt="Espresso" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Espresso</h3>
+                  <span class="price">5 TND</span>
+                </div>
+                <p>Rich, bold single shot. Dark roast, full-bodied finish.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&q=80" alt="Cappuccino" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Cappuccino</h3>
+                  <span class="price">7 TND</span>
+                </div>
+                <p>Velvety steamed milk over a perfect espresso base.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?w=500&q=80" alt="Latte" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Latte</h3>
+                  <span class="price">7.5 TND</span>
+                </div>
+                <p>Silky milk with a light espresso touch. Smooth and comforting.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500&q=80" alt="Flat White" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Flat White</h3>
+                  <span class="price">8 TND</span>
+                </div>
+                <p>Double ristretto, microfoam milk. For the serious coffee lover.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?w=500&q=80" alt="Café Crème" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Café Crème</h3>
+                  <span class="price">6.5 TND</span>
+                </div>
+                <p>Long espresso topped with a whisper of warm cream.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="Cold Brew" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Cold Brew</h3>
+                  <span class="price">9 TND</span>
+                </div>
+                <p>12-hour steep. Smooth, low-acid, served over ice.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BREAKFAST -->
+        <div class="menu-panel" id="tab-breakfast">
+          <div class="menu-grid">
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1541519227354-08fa5d50c820?w=500&q=80" alt="Avocado Toast" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Avocado Toast</h3>
+                  <span class="price">18 TND</span>
+                </div>
+                <p>Sourdough, smashed avocado, poached egg, chili flakes.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=500&q=80" alt="Eggs Benedict" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Eggs Benedict</h3>
+                  <span class="price">22 TND</span>
+                </div>
+                <p>English muffin, smoked salmon, hollandaise. A classic done right.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=500&q=80" alt="Pancake Stack" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Pancake Stack</h3>
+                  <span class="price">20 TND</span>
+                </div>
+                <p>Fluffy buttermilk pancakes, maple syrup, seasonal berries.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=500&q=80" alt="Full Breakfast" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Full Breakfast</h3>
+                  <span class="price">28 TND</span>
+                </div>
+                <p>Eggs, turkey bacon, grilled tomato, mushrooms, toast &amp; juice.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN DISHES -->
+        <div class="menu-panel" id="tab-mains">
+          <div class="menu-grid">
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=500&q=80" alt="Grilled Chicken" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Grilled Chicken Plate</h3>
+                  <span class="price">26 TND</span>
+                </div>
+                <p>Herb-marinated chicken, roasted vegetables, lemon sauce.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=500&q=80" alt="Seafood Pasta" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Seafood Pasta</h3>
+                  <span class="price">30 TND</span>
+                </div>
+                <p>Linguine, shrimp, calamari, cherry tomatoes, white wine sauce.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=500&q=80" alt="Beef Steak" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Beef Steak</h3>
+                  <span class="price">34 TND</span>
+                </div>
+                <p>250g sirloin, garlic butter, fries &amp; seasonal greens.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80" alt="Veggie Bowl" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Veggie Power Bowl</h3>
+                  <span class="price">22 TND</span>
+                </div>
+                <p>Quinoa, roasted chickpeas, tahini, fresh herbs &amp; greens.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESSERTS -->
+        <div class="menu-panel" id="tab-desserts">
+          <div class="menu-grid">
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80" alt="Cheesecake" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>New York Cheesecake</h3>
+                  <span class="price">14 TND</span>
+                </div>
+                <p>Classic baked cheesecake, berry compote, graham crust.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=500&q=80" alt="Lava Cake" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Chocolate Lava Cake</h3>
+                  <span class="price">16 TND</span>
+                </div>
+                <p>Warm dark chocolate center, served with vanilla ice cream.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=80" alt="Tiramisu" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Tiramisu</h3>
+                  <span class="price">15 TND</span>
+                </div>
+                <p>Espresso-soaked ladyfingers, mascarpone cream, cocoa dust.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1488477181228-c2b21827f8d8?w=500&q=80" alt="Crème Brûlée" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Crème Brûlée</h3>
+                  <span class="price">13 TND</span>
+                </div>
+                <p>Vanilla custard, caramelised sugar top. A Pax Max favourite.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DRINKS -->
+        <div class="menu-panel" id="tab-drinks">
+          <div class="menu-grid">
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&q=80" alt="Orange Juice" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Fresh Orange Juice</h3>
+                  <span class="price">8 TND</span>
+                </div>
+                <p>Freshly squeezed daily. Pure, bright, zero added sugar.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="Iced Coffee" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Iced Coffee</h3>
+                  <span class="price">9 TND</span>
+                </div>
+                <p>Double espresso over ice, topped with cold milk. Refreshing.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80" alt="Mint Tea" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Mint Tea</h3>
+                  <span class="price">5 TND</span>
+                </div>
+                <p>Traditional Tunisian mint tea, served in a traditional glass.</p>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="menu-img-wrap">
+                <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=500&q=80" alt="Smoothie" loading="lazy" />
+              </div>
+              <div class="menu-info">
+                <div class="menu-name-row">
+                  <h3>Seasonal Smoothie</h3>
+                  <span class="price">10 TND</span>
+                </div>
+                <p>Rotating seasonal fruits, blended fresh. Ask your server.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /menu-panels -->
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       EXPERIENCE
+  ══════════════════════════════════════════ -->
+  <section class="experience section" id="experience">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">Why Pax Max</p>
+        <h2 class="section-title">The <em>Pax Max</em> Experience</h2>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-card reveal-up delay-1">
+          <div class="exp-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12.55a11 11 0 0 0 14.08 0M1.42 9h21.16M5 12.55a11 11 0 0 0 14.08 0"/><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/></svg>
+          </div>
+          <h3>Free High-Speed WiFi</h3>
+          <p>Stay connected, stay productive. Seamless coverage throughout.</p>
+        </div>
+        <div class="exp-card reveal-up delay-2">
+          <div class="exp-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Work-Friendly Space</h3>
+          <p>Ample power sockets, quiet corners, and an inspiring ambiance.</p>
+        </div>
+        <div class="exp-card reveal-up delay-3">
+          <div class="exp-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Indoor &amp; Outdoor Seating</h3>
+          <p>Choose your mood — a cozy booth inside or fresh air outside.</p>
+        </div>
+        <div class="exp-card reveal-up delay-1">
+          <div class="exp-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Open Every Day</h3>
+          <p>Mon–Sun, 8 AM to 11 PM. Always here when you need us.</p>
+        </div>
+        <div class="exp-card reveal-up delay-2">
+          <div class="exp-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Fresh Ingredients Daily</h3>
+          <p>Locally sourced produce. No shortcuts — every dish made with care.</p>
+        </div>
+        <div class="exp-card reveal-up delay-3">
+          <div class="exp-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Warm, Friendly Team</h3>
+          <p>A crew that remembers your order and makes you feel at home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       LOCATION
+  ══════════════════════════════════════════ -->
+  <section class="location section" id="location">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">Come visit</p>
+        <h2 class="section-title">Find Us</h2>
+      </div>
+      <div class="location-grid">
+        <div class="location-info reveal-left">
+          <div class="loc-block">
+            <div class="loc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h4>Address</h4>
+              <p>Pax Max Café et Restaurant<br />Sousse, Tunisia</p>
+            </div>
+          </div>
+          <div class="loc-block">
+            <div class="loc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div>
+              <h4>Opening Hours</h4>
+              <p>Monday – Sunday<br />8:00 AM – 11:00 PM</p>
+            </div>
+          </div>
+          <div class="loc-block">
+            <div class="loc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12 19.79 19.79 0 0 1 1.94 3.56 2 2 0 0 1 3.94 1.36l3-.01a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <h4>Phone</h4>
+              <p>+216 XX XXX XXX</p>
+            </div>
+          </div>
+          <a href="https://maps.google.com/?q=Pax+max+café+et+restaurant+Sousse" target="_blank" rel="noopener" class="btn btn-gold map-btn">Open in Google Maps</a>
+        </div>
+        <div class="map-wrap reveal-right">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12837.89843471015!2d10.731224806879343!3d36.44608502045439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x130299ee410aada3%3A0x229b196ae7d60857!2sPax%20max%20caf%C3%A9%20et%20restaurant!5e0!3m2!1sen!2stn!4v1781288954092!5m2!1sen!2stn"
+            width="100%"
+            height="420"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Pax Max Café location on Google Maps">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TESTIMONIALS
+  ══════════════════════════════════════════ -->
+  <section class="testimonials section" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">What people say</p>
+        <h2 class="section-title">Loved by our guests</h2>
+      </div>
+      <div class="reviews-track-wrap">
+        <div class="reviews-track" id="reviewsTrack">
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Amazing coffee and such a calm atmosphere — perfect for working or just unwinding. I come here every week now."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar">S</div>
+              <div>
+                <strong>Sarah M.</strong>
+                <span>Regular customer</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Best brunch spot in the area, hands down. The Eggs Benedict is flawless and the coffee is exceptional."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar">K</div>
+              <div>
+                <strong>Karim B.</strong>
+                <span>Food enthusiast</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Very clean, modern, and genuinely welcoming. The staff remembered my order by my third visit. A rare thing."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar">L</div>
+              <div>
+                <strong>Leila H.</strong>
+                <span>Local resident</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Great food quality, warm lighting and friendly staff. Feels like a place that actually cares about the guest experience."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar">A</div>
+              <div>
+                <strong>Adam R.</strong>
+                <span>Visiting from Tunis</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"The lava cake is life-changing. I don't say this lightly. The whole evening was perfect — food, service, ambiance."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar">N</div>
+              <div>
+                <strong>Nadia T.</strong>
+                <span>Food blogger</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="review-nav">
+          <button class="rev-btn" id="revPrev" aria-label="Previous review">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="rev-dots" id="revDots"></div>
+          <button class="rev-btn" id="revNext" aria-label="Next review">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-main">Pax Max</span>
+            <span class="logo-sub">Café &amp; Restaurant</span>
+          </div>
+          <p>A modern dining space where coffee culture meets delicious food. Sousse, Tunisia.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" aria-label="TikTok" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Navigate</h5>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Visit Us</h5>
+          <p>Sousse, Tunisia</p>
+          <p>Mon–Sun: 8:00 AM – 11:00 PM</p>
+          <p>+216 XX XXX XXX</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Pax Max Café et Restaurant. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY BAR -->
+  <div class="mobile-bar" id="mobileBar">
+    <a href="tel:+216XXXXXXXX" class="mob-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12 19.79 19.79 0 0 1 1.94 3.56 2 2 0 0 1 3.94 1.36l3-.01a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call Now
+    </a>
+    <a href="#menu" class="mob-btn mob-btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      Menu
+    </a>
+    <a href="#location" class="mob-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Location
+    </a>
+  </div>
+
+  <script>
+    /* ══════════════════════════════════════════
+   PAX MAX CAFÉ — SCRIPT.JS
+   - Sticky navbar
+   - Hamburger menu
+   - Menu tab switching
+   - Scroll-reveal animations
+   - Reviews slider
+   - Smooth anchor scrolling
+══════════════════════════════════════════ */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ──────────────────────────────────────
+     STICKY NAVBAR
+  ────────────────────────────────────── */
+  const navbar = document.getElementById('navbar');
+
+  const handleScroll = () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll(); // run once on load
+
+
+  /* ──────────────────────────────────────
+     HAMBURGER MENU
+  ────────────────────────────────────── */
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    navLinks.classList.toggle('open');
+    document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+  });
+
+  // Close menu on link click
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navLinks.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    if (!navbar.contains(e.target)) {
+      hamburger.classList.remove('open');
+      navLinks.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
+
+  /* ──────────────────────────────────────
+     MENU TABS
+  ────────────────────────────────────── */
+  const tabBtns   = document.querySelectorAll('.tab-btn');
+  const menuPanels = document.querySelectorAll('.menu-panel');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+
+      // Update buttons
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Update panels
+      menuPanels.forEach(panel => {
+        panel.classList.remove('active');
+        if (panel.id === `tab-${target}`) {
+          panel.classList.add('active');
+        }
+      });
+    });
+  });
+
+
+  /* ──────────────────────────────────────
+     SCROLL REVEAL
+  ────────────────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
+
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        revealObs.unobserve(entry.target); // only animate once
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+
+  revealEls.forEach(el => revealObs.observe(el));
+
+
+  /* ──────────────────────────────────────
+     REVIEWS SLIDER
+  ────────────────────────────────────── */
+  const track    = document.getElementById('reviewsTrack');
+  const cards    = track ? track.querySelectorAll('.review-card') : [];
+  const dotsWrap = document.getElementById('revDots');
+  const prevBtn  = document.getElementById('revPrev');
+  const nextBtn  = document.getElementById('revNext');
+
+  if (!track || cards.length === 0) return;
+
+  let current = 0;
+  let perView = getPerView();
+  const total = cards.length;
+  let autoTimer = null;
+
+  function getPerView() {
+    if (window.innerWidth <= 768) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 3;
+  }
+
+  function maxIndex() {
+    return Math.max(0, total - perView);
+  }
+
+  // Build dots
+  function buildDots() {
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = '';
+    const count = maxIndex() + 1;
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'rev-dot' + (i === current ? ' active' : '');
+      dot.setAttribute('aria-label', `Review ${i + 1}`);
+      dot.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(dot);
+    }
+  }
+
+  function updateDots() {
+    if (!dotsWrap) return;
+    dotsWrap.querySelectorAll('.rev-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(index, maxIndex()));
+    const cardW = cards[0].offsetWidth + 24; // gap = 24px
+    track.style.transform = `translateX(-${current * cardW}px)`;
+    updateDots();
+  }
+
+  function next() { goTo(current < maxIndex() ? current + 1 : 0); }
+  function prev() { goTo(current > 0 ? current - 1 : maxIndex()); }
+
+  function startAuto() {
+    stopAuto();
+    autoTimer = setInterval(next, 5000);
+  }
+  function stopAuto() { clearInterval(autoTimer); }
+
+  prevBtn && prevBtn.addEventListener('click', () => { prev(); startAuto(); });
+  nextBtn && nextBtn.addEventListener('click', () => { next(); startAuto(); });
+
+  // Touch/swipe
+  let touchStartX = 0;
+  track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) { diff > 0 ? next() : prev(); startAuto(); }
+  });
+
+  // Pause on hover
+  track.addEventListener('mouseenter', stopAuto);
+  track.addEventListener('mouseleave', startAuto);
+
+  // Resize handler
+  window.addEventListener('resize', () => {
+    const newPerView = getPerView();
+    if (newPerView !== perView) {
+      perView = newPerView;
+      current = 0;
+      buildDots();
+    }
+    goTo(current);
+  }, { passive: true });
+
+  // Init
+  buildDots();
+  goTo(0);
+  startAuto();
+
+
+  /* ──────────────────────────────────────
+     SMOOTH SCROLL for anchor links
+  ────────────────────────────────────── */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const navH = navbar ? navbar.offsetHeight : 72;
+      const top  = target.getBoundingClientRect().top + window.scrollY - navH;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+
+  /* ──────────────────────────────────────
+     HERO PARALLAX (subtle, desktop only)
+  ────────────────────────────────────── */
+  const hero = document.querySelector('.hero');
+
+  if (hero && window.innerWidth > 768) {
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      hero.style.backgroundPositionY = `calc(center + ${scrolled * 0.3}px)`;
+    }, { passive: true });
+  }
+
+
+  /* ──────────────────────────────────────
+     ACTIVE NAV LINK HIGHLIGHT on scroll
+  ────────────────────────────────────── */
+  const sections    = document.querySelectorAll('section[id]');
+  const navLinkEls  = document.querySelectorAll('.nav-link');
+
+  const sectionObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinkEls.forEach(link => {
+          link.classList.remove('active-link');
+          if (link.getAttribute('href') === `#${entry.target.id}`) {
+            link.classList.add('active-link');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.35 });
+
+  sections.forEach(s => sectionObs.observe(s));
+
+  // Add active-link style dynamically (avoids extra CSS dep)
+  const style = document.createElement('style');
+  style.textContent = `.nav-link.active-link { color: var(--gold); } .nav-link.active-link::after { width: 100%; }`;
+  document.head.appendChild(style);
+
+});
+  </script>
+</body>
+</html>
